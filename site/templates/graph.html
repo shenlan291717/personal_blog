@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>知识图谱 - {{site_title}}</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="hero" style="background-image: url('{{hero_image}}'); opacity: {{hero_opacity}}"></div>
+    <header class="site-header compact">
+      <div class="header-inner">
+        <p class="eyebrow">Graph View</p>
+        <h1>知识图谱</h1>
+        <p class="subtitle">点击节点即可跳转到对应笔记。</p>
+        <a class="btn" href="/">返回首页</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="graph-panel">
+        <canvas id="graph-canvas" width="1200" height="720"></canvas>
+        <div class="graph-legend">
+          <div>
+            <strong>操作说明</strong>
+            <p>拖拽平移 · 滚轮缩放 · 点击节点进入笔记</p>
+          </div>
+          <div>
+            <strong>过滤</strong>
+            <p>使用首页检索筛选笔记，图谱自动更新。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/graph.js"></script>
+  </body>
+</html>

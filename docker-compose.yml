@@ -1,0 +1,11 @@
+services:
+  personal_blog:
+    build: .
+    ports:
+      - "5173:5173"
+    environment:
+      - PORT=5173
+    volumes:
+      - ./content:/app/content
+      - ./data:/app/data
+    restart: unless-stopped

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin - {{site_title}}</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/katex.min.css" />
+  </head>
+  <body class="admin-body">
+    <main class="admin-shell">
+      <section class="admin-card" id="login-panel">
+        <h1>管理员登录</h1>
+        <p class="subtitle">可远程登录，请使用 HTTPS 与强密码。</p>
+        <div class="admin-field">
+          <label for="admin-user">用户名</label>
+          <input id="admin-user" type="text" autocomplete="username" />
+        </div>
+        <div class="admin-field">
+          <label for="admin-pass">密码</label>
+          <input id="admin-pass" type="password" autocomplete="current-password" />
+        </div>
+        <button class="btn" id="login-btn">登录</button>
+        <p class="admin-hint" id="login-hint"></p>
+      </section>
+
+      <section class="admin-card hidden" id="editor-panel">
+        <div class="admin-header">
+          <div>
+            <p class="eyebrow">Admin</p>
+            <h1>MD 笔记管理</h1>
+          </div>
+          <button class="btn ghost" id="logout-btn">退出</button>
+        </div>
+
+        <div class="admin-row">
+          <div class="admin-field">
+            <label for="note-slug">文件名 (slug)</label>
+            <input id="note-slug" type="text" placeholder="例如: folder/my-note" />
+          </div>
+          <div class="admin-field">
+            <label for="note-select">已有笔记</label>
+            <select id="note-select"></select>
+          </div>
+        </div>
+
+        <div class="admin-actions">
+          <button class="btn ghost" id="new-btn">新建模板</button>
+          <button class="btn ghost" id="load-btn">载入</button>
+          <button class="btn" id="save-btn">保存并构建</button>
+          <button class="btn ghost" id="export-btn">导出当前</button>
+          <button class="btn ghost" id="export-all-btn">导出全部</button>
+        </div>
+
+        <div class="admin-manager">
+          <div class="admin-panel">
+            <h3>文件夹</h3>
+            <div class="admin-inline">
+              <input id="folder-input" type="text" placeholder="例如: math/analysis" />
+              <button class="btn ghost" id="folder-create">新建文件夹</button>
+            </div>
+            <div id="folder-list" class="admin-folder-list"></div>
+          </div>
+          <div class="admin-panel">
+            <h3>笔记列表（可拖入文件夹）</h3>
+            <input id="note-filter" type="search" placeholder="搜索笔记" />
+            <div id="note-list" class="admin-note-list"></div>
+          </div>
+          <div class="admin-panel">
+            <h3>版本历史</h3>
+            <div class="admin-inline">
+              <button class="btn ghost" id="version-refresh">刷新</button>
+              <button class="btn ghost" id="version-restore">恢复选中</button>
+            </div>
+            <div id="version-list" class="admin-version-list"></div>
+          </div>
+        </div>
+
+        <div class="admin-actions admin-toggle">
+          <label class="admin-check">
+            <input type="checkbox" id="block-mode" />
+            块编辑
+          </label>
+          <button class="btn ghost" id="add-block-btn">新增块</button>
+          <button class="btn ghost" id="sync-block-btn">从 Markdown 同步</button>
+        </div>
+
+        <div class="admin-tools" id="editor-tools">
+          <span>快速插入</span>
+          <button class="btn ghost" data-insert="# ">H1</button>
+          <button class="btn ghost" data-insert="## ">H2</button>
+          <button class="btn ghost" data-insert="### ">H3</button>
+          <button class="btn ghost" data-insert="> ">引用</button>
+          <button class="btn ghost" data-insert="- [ ] ">任务</button>
+          <button class="btn ghost" data-insert="```\n\n```">代码块</button>
+          <button class="btn ghost" data-insert="---\n">分隔线</button>
+          <button class="btn ghost" data-insert="[text](url)">链接</button>
+          <button class="btn ghost" data-action="image">图片</button>
+        </div>
+
+        <div class="admin-split">
+          <div class="admin-field">
+            <label for="note-content">内容 (Markdown)</label>
+            <textarea id="note-content" rows="18"></textarea>
+            <div id="block-editor" class="admin-blocks hidden"></div>
+          </div>
+          <div class="admin-field">
+            <label for="note-preview">预览</label>
+            <div id="note-preview" class="admin-preview"></div>
+            <div id="note-outline" class="admin-outline"></div>
+          </div>
+        </div>
+
+        <div class="admin-actions">
+          <button class="btn ghost" id="build-btn">仅构建</button>
+        </div>
+
+        <p class="admin-hint" id="editor-hint"></p>
+      </section>
+    </main>
+
+    <script src="/marked.min.js"></script>
+    <script src="/katex.min.js"></script>
+    <script src="/admin.js"></script>
+  </body>
+</html>

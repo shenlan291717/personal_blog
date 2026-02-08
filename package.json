@@ -1,0 +1,23 @@
+{
+  "name": "personal_blog",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Local-first markdown + LaTeX knowledge blog with backlinks and graph view.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "archiver": "^6.0.2",
+    "gray-matter": "^4.0.3",
+    "katex": "^0.16.11",
+    "marked": "^12.0.1",
+    "markdown-it": "^14.1.0",
+    "markdown-it-texmath": "^1.0.0"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^9.4.1"
+  }
+}

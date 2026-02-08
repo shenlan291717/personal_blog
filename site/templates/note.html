@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{note_title}} - {{site_title}}</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/katex.min.css" />
+  </head>
+  <body>
+    <div class="hero" style="background-image: url('{{hero_image}}'); opacity: {{hero_opacity}}"></div>
+    <header class="site-header compact">
+      <div class="header-inner">
+        <p class="eyebrow">Note</p>
+        <h1>{{note_title}}</h1>
+        <p class="subtitle">{{note_summary}}</p>
+        <div class="note-actions">
+          <a class="btn" href="/">返回首页</a>
+          <a class="btn ghost" href="/graph.html">知识图谱</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container note-layout">
+      <article class="note-content">
+        {{note_content}}
+      </article>
+      <aside class="note-side">
+        <section class="note-meta">
+          <h3>元信息</h3>
+          {{note_meta}}
+        </section>
+        <section class="note-links">
+          <h3>外部链接</h3>
+          {{note_links}}
+        </section>
+        <section class="note-links">
+          <h3>被引用</h3>
+          {{note_backlinks}}
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>

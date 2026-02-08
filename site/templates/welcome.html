@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{site_title}} - Welcome</title>
+    <meta name="description" content="{{site_description}}" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="welcome-body">
+    <div class="welcome-media" style="opacity: {{welcome_overlay}}">
+      {{welcome_media}}
+    </div>
+
+    <main class="welcome-shell">
+      <section class="welcome-card">
+        <div class="welcome-intro">
+          {{welcome_avatar}}
+          <div>
+            <p class="eyebrow">Welcome</p>
+            <h1>{{welcome_title}}</h1>
+            <p class="subtitle">{{welcome_subtitle}}</p>
+          </div>
+        </div>
+
+        <p class="welcome-bio">{{welcome_bio}}</p>
+
+        <div class="welcome-actions">
+          {{welcome_primary_action}}
+          {{welcome_secondary_action}}
+        </div>
+
+        <div class="welcome-highlights">
+          <h3>Highlights</h3>
+          {{welcome_highlights}}
+        </div>
+
+        <div class="welcome-links">
+          <h3>Find me</h3>
+          {{welcome_social}}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
